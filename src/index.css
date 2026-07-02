@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+:root {
+  --theme-primary: 79 70 229; /* indigo-500 */
+  --theme-glow: 79 70 229;
+  --theme-bg: 5 6 11;
+}
+
+[data-theme="emojis"] {
+  --theme-primary: 79 70 229; /* indigo-500 */
+  --theme-glow: 79 70 229;
+  --theme-bg: 5 6 11;
+}
+
+[data-theme="space"] {
+  --theme-primary: 217 70 239; /* fuchsia-500 */
+  --theme-glow: 192 38 211; /* fuchsia-600 */
+  --theme-bg: 10 5 15;
+}
+
+[data-theme="animals"] {
+  --theme-primary: 16 185 129; /* emerald-500 */
+  --theme-glow: 5 150 105; /* emerald-600 */
+  --theme-bg: 5 12 10;
+}
+
+[data-theme="food"] {
+  --theme-primary: 245 158 11; /* amber-500 */
+  --theme-glow: 217 119 6; /* amber-600 */
+  --theme-bg: 15 10 5;
+}
+
+@theme {
+  --color-theme-primary: rgb(var(--theme-primary));
+  --color-theme-glow: rgb(var(--theme-glow));
+  --color-theme-bg: rgb(var(--theme-bg));
+}
+
+body {
+  background-color: var(--color-theme-bg);
+  transition: background-color 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px) rotate(-1deg); }
+  40%, 80% { transform: translateX(5px) rotate(1deg); }
+}
+
+.animate-shake {
+  animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes dealIn {
+  0% { transform: translateY(100vh) scale(0.5) rotateX(-45deg); opacity: 0; }
+  100% { transform: translateY(0) scale(1) rotateX(0); opacity: 1; }
+}
+
+.animate-deal {
+  animation: dealIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+}
